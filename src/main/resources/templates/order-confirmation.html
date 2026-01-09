@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xác Nhận Đơn Hàng - Sinh E-Commerce</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/header :: header}"></div>
+    
+    <main class="container">
+        <div class="order-confirmation" th:if="${order != null}">
+            <div class="success-message">
+                <h1>✓ Đặt Hàng Thành Công!</h1>
+                <p>Cảm ơn bạn đã đặt hàng. Đơn hàng của bạn đã được tiếp nhận.</p>
+            </div>
+            
+            <div class="order-details">
+                <h2>Thông Tin Đơn Hàng</h2>
+                <p><strong>Mã đơn hàng:</strong> <span th:text="${order.id}">Order ID</span></p>
+                <p><strong>Ngày đặt:</strong> <span th:text="${#temporals.format(order.orderDate, 'dd/MM/yyyy HH:mm')}">Order Date</span></p>
+                <p><strong>Trạng thái:</strong> <span th:text="${order.status}">Status</span></p>
+                
+                <h3>Thông Tin Người Nhận</h3>
+                <p><strong>Họ tên:</strong> <span th:text="${order.customerName}">Name</span></p>
+                <p><strong>Email:</strong> <span th:text="${order.customerEmail}">Email</span></p>
+                <p><strong>Số điện thoại:</strong> <span th:text="${order.customerPhone}">Phone</span></p>
+                <p><strong>Địa chỉ giao hàng:</strong> <span th:text="${order.shippingAddress}">Address</span></p>
+                
+                <h3>Chi Tiết Đơn Hàng</h3>
+                <table class="order-items-table">
+                    <thead>
+                        <tr>
+                            <th>Sản Phẩm</th>
+                            <th>Đơn Giá</th>
+                            <th>Số Lượng</th>
+                            <th>Thành Tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="item : ${order.orderItems}">
+                            <td th:text="${item.product.name}">Product Name</td>
+                            <td th:text="${#numbers.formatDecimal(item.price, 0, 'COMMA', 0, 'POINT')} + ' đ'">Price</td>
+                            <td th:text="${item.quantity}">Quantity</td>
+                            <td th:text="${#numbers.formatDecimal(item.subtotal, 0, 'COMMA', 0, 'POINT')} + ' đ'">Subtotal</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="order-total">
+                    <h3>Tổng Cộng: <span th:text="${#numbers.formatDecimal(order.totalAmount, 0, 'COMMA', 0, 'POINT')} + ' đ'">Total</span></h3>
+                </div>
+                
+                <p><strong>Phương thức thanh toán:</strong> 
+                    <span th:if="${order.paymentMethod == 'COD'}">Thanh toán khi nhận hàng (COD)</span>
+                    <span th:if="${order.paymentMethod == 'BANK_TRANSFER'}">Chuyển khoản ngân hàng</span>
+                </p>
+                
+                <div th:if="${order.notes != null && !order.notes.isEmpty()}">
+                    <p><strong>Ghi chú:</strong> <span th:text="${order.notes}">Notes</span></p>
+                </div>
+            </div>
+            
+            <div class="confirmation-actions">
+                <a th:href="@{/}" class="btn btn-primary">Tiếp Tục Mua Sắm</a>
+            </div>
+        </div>
+    </main>
+    
+    <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

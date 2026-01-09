@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quan ly danh muc - Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body class="admin-body">
+    <div th:replace="~{admin/admin-header :: admin-header}"></div>
+    
+    <div class="admin-container">
+        <aside th:replace="~{admin/admin-sidebar :: admin-sidebar}"></aside>
+        
+        <main class="admin-main">
+            <h1>Quan ly danh muc</h1>
+            
+            <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+            
+            <div class="category-form-section">
+                <h2>Them danh muc moi</h2>
+                <form th:action="@{/admin/categories/save}" method="post" class="inline-form">
+                    <input type="text" name="name" placeholder="Ten danh muc" required>
+                    <input type="text" name="description" placeholder="Mo ta">
+                    <button type="submit" class="btn btn-primary">Them</button>
+                </form>
+            </div>
+            
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Ten danh muc</th>
+                        <th>Mo ta</th>
+                        <th>So san pham</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="category : ${categories}">
+                        <td th:text="${category.id}">1</td>
+                        <td th:text="${category.name}">Name</td>
+                        <td th:text="${category.description}">Description</td>
+                        <td th:text="${category.products != null ? #lists.size(category.products) : 0}">0</td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+    </div>
+</body>
+</html>

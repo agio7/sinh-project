@@ -1,0 +1,20 @@
+INSERT INTO categories (name, description) VALUES ('Dien thoai', 'Dien thoai thong minh cac loai');
+INSERT INTO categories (name, description) VALUES ('Laptop', 'May tinh xach tay');
+INSERT INTO categories (name, description) VALUES ('Phu kien', 'Phu kien dien tu');
+INSERT INTO categories (name, description) VALUES ('Tablet', 'May tinh bang');
+INSERT INTO categories (name, description) VALUES ('Dong ho', 'Dong ho thong minh');
+
+INSERT INTO products (name, description, price, stock_quantity, image_url, category_id, active) VALUES ('iPhone 15 Pro Max', 'Dien thoai iPhone cao cap', 29990000, 50, 'https://images.unsplash.com/photo-1592286927505-2382039d4c5e?w=300', 1, true);
+INSERT INTO products (name, description, price, stock_quantity, image_url, category_id, active) VALUES ('Samsung Galaxy S24', 'Flagship Android voi but S Pen', 24990000, 40, 'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=300', 1, true);
+INSERT INTO products (name, description, price, stock_quantity, image_url, category_id, active) VALUES ('Xiaomi 14 Pro', 'Smartphone cao cap voi camera Leica', 18990000, 60, 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=300', 1, true);
+INSERT INTO products (name, description, price, stock_quantity, image_url, category_id, active) VALUES ('OPPO Find X6', 'Camera chuyen nghiep', 21990000, 35, 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300', 1, true);
+INSERT INTO products (name, description, price, stock_quantity, image_url, category_id, active) VALUES ('MacBook Pro M3', 'Laptop cao cap cho lap trinh', 65990000, 20, 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=300', 2, true);
+INSERT INTO products (name, description, price, stock_quantity, image_url, category_id, active) VALUES ('Dell XPS 15', 'Laptop Windows cao cap', 45990000, 30, 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=300', 2, true);
+INSERT INTO products (name, description, price, stock_quantity, image_url, category_id, active) VALUES ('ASUS ROG G14', 'Laptop gaming', 38990000, 25, 'https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=300', 2, true);
+INSERT INTO products (name, description, price, stock_quantity, image_url, category_id, active) VALUES ('AirPods Pro', 'Tai nghe khong day', 5990000, 100, 'https://images.unsplash.com/photo-1606841837239-c5a1a4a07af7?w=300', 3, true);
+INSERT INTO products (name, description, price, stock_quantity, image_url, category_id, active) VALUES ('Galaxy Buds2', 'Tai nghe wireless', 3990000, 80, 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=300', 3, true);
+INSERT INTO products (name, description, price, stock_quantity, image_url, category_id, active) VALUES ('Logitech Mouse', 'Chuot khong day', 2490000, 65, 'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=300', 3, true);
+INSERT INTO products (name, description, price, stock_quantity, image_url, category_id, active) VALUES ('iPad Pro M2', 'May tinh bang cao cap', 32990000, 35, 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=300', 4, true);
+INSERT INTO products (name, description, price, stock_quantity, image_url, category_id, active) VALUES ('Galaxy Tab S9', 'Tablet Android', 28990000, 30, 'https://images.unsplash.com/photo-1561154464-82e9adf32764?w=300', 4, true);
+INSERT INTO products (name, description, price, stock_quantity, image_url, category_id, active) VALUES ('Apple Watch Ultra', 'Dong ho thong minh', 21990000, 45, 'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=300', 5, true);
+INSERT INTO products (name, description, price, stock_quantity, image_url, category_id, active) VALUES ('Galaxy Watch 6', 'Smartwatch Android', 7990000, 60, 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300', 5, true);

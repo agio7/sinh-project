@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head></head>
+<body>
+    <header th:fragment="admin-header" class="admin-header">
+        <div class="admin-header-content">
+            <h1>Sinh E-Commerce Admin</h1>
+            <nav>
+                <a th:href="@{/}">Xem website</a>
+                <a th:href="@{/admin}">Dashboard</a>
+            </nav>
+        </div>
+    </header>
+</body>
+</html>

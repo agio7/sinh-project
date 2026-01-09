@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiet don hang - Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body class="admin-body">
+    <div th:replace="~{admin/admin-header :: admin-header}"></div>
+    
+    <div class="admin-container">
+        <aside th:replace="~{admin/admin-sidebar :: admin-sidebar}"></aside>
+        
+        <main class="admin-main">
+            <h1>Chi tiet don hang #<span th:text="${order.id}">1</span></h1>
+            
+            <div class="order-detail-grid">
+                <div class="order-info-section">
+                    <h3>Thong tin khach hang</h3>
+                    <p><strong>Ho ten:</strong> <span th:text="${order.customerName}">Name</span></p>
+                    <p><strong>Email:</strong> <span th:text="${order.customerEmail}">Email</span></p>
+                    <p><strong>SDT:</strong> <span th:text="${order.customerPhone}">Phone</span></p>
+                    <p><strong>Dia chi:</strong> <span th:text="${order.shippingAddress}">Address</span></p>
+                </div>
+                
+                <div class="order-info-section">
+                    <h3>Thong tin don hang</h3>
+                    <p><strong>Ma don hang:</strong> <span th:text="${order.id}">1</span></p>
+                    <p><strong>Ngay dat:</strong> <span th:text="${#temporals.format(order.orderDate, 'dd/MM/yyyy HH:mm')}">Date</span></p>
+                    <p><strong>Trang thai:</strong> <span th:text="${order.status}">Status</span></p>
+                    <p><strong>Thanh toan:</strong> <span th:text="${order.paymentMethod == 'COD' ? 'COD' : 'Chuyen khoan'}">Payment</span></p>
+                    <p><strong>Ghi chu:</strong> <span th:text="${order.notes ?: 'Khong co'}">Notes</span></p>
+                </div>
+            </div>
+            
+            <h3>San pham</h3>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>San pham</th>
+                        <th>Don gia</th>
+                        <th>So luong</th>
+                        <th>Thanh tien</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="item : ${order.orderItems}">
+                        <td th:text="${item.product.name}">Product</td>
+                        <td th:text="${#numbers.formatDecimal(item.price, 0, 'COMMA', 0, 'POINT')} + ' d'">Price</td>
+                        <td th:text="${item.quantity}">Qty</td>
+                        <td th:text="${#numbers.formatDecimal(item.subtotal, 0, 'COMMA', 0, 'POINT')} + ' d'">Subtotal</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3"><strong>Tong cong:</strong></td>
+                        <td><strong th:text="${#numbers.formatDecimal(order.totalAmount, 0, 'COMMA', 0, 'POINT')} + ' d'">Total</strong></td>
+                    </tr>
+                </tfoot>
+            </table>
+            
+            <div class="form-actions">
+                <a th:href="@{/admin/orders}" class="btn btn-secondary">Quay lai</a>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

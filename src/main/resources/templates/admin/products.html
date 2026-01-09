@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quan ly san pham - Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body class="admin-body">
+    <div th:replace="~{admin/admin-header :: admin-header}"></div>
+    
+    <div class="admin-container">
+        <aside th:replace="~{admin/admin-sidebar :: admin-sidebar}"></aside>
+        
+        <main class="admin-main">
+            <div class="admin-header-actions">
+                <h1>Quan ly san pham</h1>
+                <a th:href="@{/admin/products/new}" class="btn btn-primary">Them san pham moi</a>
+            </div>
+            
+            <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+            
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Hinh anh</th>
+                        <th>Ten san pham</th>
+                        <th>Danh muc</th>
+                        <th>Gia</th>
+                        <th>Ton kho</th>
+                        <th>Trang thai</th>
+                        <th>Thao tac</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="product : ${products}">
+                        <td th:text="${product.id}">1</td>
+                        <td><img th:src="${product.imageUrl}" class="admin-product-img" alt="Product"></td>
+                        <td th:text="${product.name}">Product Name</td>
+                        <td th:text="${product.category?.name}">Category</td>
+                        <td th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + ' d'">Price</td>
+                        <td th:text="${product.stockQuantity}">Stock</td>
+                        <td>
+                            <span class="status-badge" th:classappend="${product.active ? 'status-active' : 'status-inactive'}"
+                                  th:text="${product.active ? 'Hoat dong' : 'Ngung ban'}">Active</span>
+                        </td>
+                        <td>
+                            <a th:href="@{/admin/products/edit/{id}(id=${product.id})}" class="btn btn-small btn-info">Sua</a>
+                            <form th:action="@{/admin/products/delete/{id}(id=${product.id})}" method="post" style="display:inline;"
+                                  onsubmit="return confirm('Ban chac chan muon xoa san pham nay?');">
+                                <button type="submit" class="btn btn-small btn-danger">Xoa</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+    </div>
+</body>
+</html>

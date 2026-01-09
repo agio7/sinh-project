@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quan ly don hang - Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body class="admin-body">
+    <div th:replace="~{admin/admin-header :: admin-header}"></div>
+    
+    <div class="admin-container">
+        <aside th:replace="~{admin/admin-sidebar :: admin-sidebar}"></aside>
+        
+        <main class="admin-main">
+            <h1>Quan ly don hang</h1>
+            
+            <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+            
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Ma DH</th>
+                        <th>Khach hang</th>
+                        <th>Email</th>
+                        <th>SDT</th>
+                        <th>Tong tien</th>
+                        <th>Thanh toan</th>
+                        <th>Trang thai</th>
+                        <th>Ngay dat</th>
+                        <th>Thao tac</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="order : ${orders}">
+                        <td th:text="${order.id}">1</td>
+                        <td th:text="${order.customerName}">Name</td>
+                        <td th:text="${order.customerEmail}">Email</td>
+                        <td th:text="${order.customerPhone}">Phone</td>
+                        <td th:text="${#numbers.formatDecimal(order.totalAmount, 0, 'COMMA', 0, 'POINT')} + ' d'">Price</td>
+                        <td th:text="${order.paymentMethod == 'COD' ? 'COD' : 'Chuyen khoan'}">Payment</td>
+                        <td>
+                            <form th:action="@{/admin/orders/{id}/status(id=${order.id})}" method="post" style="display:inline;">
+                                <select name="status" th:value="${order.status}" onchange="this.form.submit()" class="status-select">
+                                    <option value="PENDING" th:selected="${order.status == 'PENDING'}">Cho xu ly</option>
+                                    <option value="CONFIRMED" th:selected="${order.status == 'CONFIRMED'}">Da xac nhan</option>
+                                    <option value="SHIPPING" th:selected="${order.status == 'SHIPPING'}">Dang giao</option>
+                                    <option value="DELIVERED" th:selected="${order.status == 'DELIVERED'}">Da giao</option>
+                                    <option value="CANCELLED" th:selected="${order.status == 'CANCELLED'}">Da huy</option>
+                                </select>
+                            </form>
+                        </td>
+                        <td th:text="${#temporals.format(order.orderDate, 'dd/MM/yyyy HH:mm')}">Date</td>
+                        <td>
+                            <a th:href="@{/admin/orders/{id}(id=${order.id})}" class="btn btn-small btn-info">Chi tiet</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+    </div>
+</body>
+</html>

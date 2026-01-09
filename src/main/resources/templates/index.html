@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Chủ - Sinh E-Commerce</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/header :: header}"></div>
+    
+    <main class="container">
+        <section class="hero">
+            <h1>Chào Mừng Đến Với Sinh E-Commerce</h1>
+            <p>Mua sắm trực tuyến dễ dàng, giá tốt nhất!</p>
+        </section>
+        
+        <section class="search-section">
+            <form th:action="@{/search}" method="get">
+                <input type="text" name="keyword" th:value="${keyword}" 
+                       placeholder="Tìm kiếm sản phẩm..." required>
+                <button type="submit">Tìm Kiếm</button>
+            </form>
+        </section>
+        
+        <section class="categories">
+            <h2>Danh Mục Sản Phẩm</h2>
+            <div class="category-list">
+                <a th:href="@{/}" 
+                   class="category-item"
+                   th:classappend="${selectedCategoryId == null} ? 'active' : ''">
+                    <span>Tất Cả</span>
+                </a>
+                <a th:each="category : ${categories}" 
+                   th:href="@{/(categoryId=${category.id})}"
+                   class="category-item"
+                   th:classappend="${selectedCategoryId != null && selectedCategoryId == category.id} ? 'active' : ''">
+                    <span th:text="${category.name}">Category Name</span>
+                </a>
+            </div>
+        </section>
+        
+        <section class="products">
+            <div class="product-header">
+                <div>
+                    <h2 th:if="${keyword != null}">Kết quả tìm kiếm cho: <span th:text="${keyword}"></span></h2>
+                    <h2 th:if="${selectedCategory != null}" th:text="${selectedCategory.name}">Category Name</h2>
+                    <h2 th:if="${keyword == null && selectedCategory == null}">Tất Cả Sản Phẩm</h2>
+                </div>
+                <div class="sort-section">
+                    <label for="sortSelect">Sắp xếp:</label>
+                    <select id="sortSelect" onchange="applySort(this.value)">
+                        <option value="">Mặc định</option>
+                        <option value="price_asc" th:selected="${currentSort == 'price_asc'}">Giá: Thấp đến Cao</option>
+                        <option value="price_desc" th:selected="${currentSort == 'price_desc'}">Giá: Cao đến Thấp</option>
+                        <option value="name_asc" th:selected="${currentSort == 'name_asc'}">Tên: A-Z</option>
+                        <option value="name_desc" th:selected="${currentSort == 'name_desc'}">Tên: Z-A</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="product-grid" th:if="${products != null && !products.isEmpty()}">
+                <div class="product-card" th:each="product : ${products}">
+                    <div class="product-image">
+                        <img th:src="${product.imageUrl != null ? product.imageUrl : '/images/no-image.jpg'}" 
+                             th:alt="${product.name}">
+                    </div>
+                    <div class="product-info">
+                        <h3 th:text="${product.name}">Product Name</h3>
+                        <p class="product-description" th:text="${product.description}">Description</p>
+                        <p class="product-price" th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + ' đ'">Price</p>
+                        <p class="product-stock" th:text="'Còn lại: ' + ${product.stockQuantity}">Stock</p>
+                        <div class="product-actions">
+                            <a th:href="@{/products/{id}(id=${product.id})}" class="btn btn-info">Xem Chi Tiết</a>
+                            <form th:action="@{/cart/add}" method="post" style="display: inline;">
+                                <input type="hidden" name="productId" th:value="${product.id}">
+                                <input type="hidden" name="quantity" value="1">
+                                <button type="submit" class="btn btn-primary" 
+                                        th:disabled="${product.stockQuantity <= 0}">
+                                    Thêm Vào Giỏ
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="no-products" th:if="${products == null || products.isEmpty()}">
+                <p>Không có sản phẩm nào.</p>
+            </div>
+        </section>
+    </main>
+    
+    <div th:replace="~{fragments/footer :: footer}"></div>
+    
+    <script th:inline="javascript">
+        function applySort(sortValue) {
+            const url = new URL(window.location);
+            if (sortValue) {
+                url.searchParams.set('sort', sortValue);
+            } else {
+                url.searchParams.delete('sort');
+            }
+            window.location.href = url.toString();
+        }
+    </script>
+</body>
+</html>

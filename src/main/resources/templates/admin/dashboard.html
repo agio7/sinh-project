@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Sinh E-Commerce</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body class="admin-body">
+    <div th:replace="~{admin/admin-header :: admin-header}"></div>
+    
+    <div class="admin-container">
+        <aside th:replace="~{admin/admin-sidebar :: admin-sidebar}"></aside>
+        
+        <main class="admin-main">
+            <h1>Dashboard</h1>
+            
+            <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+            
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <h3>Tong san pham</h3>
+                    <p class="stat-number" th:text="${totalProducts}">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Tong don hang</h3>
+                    <p class="stat-number" th:text="${totalOrders}">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Don hang moi</h3>
+                    <p class="stat-number" th:text="${#lists.size(orders.?[status == 'PENDING'])}">0</p>
+                </div>
+            </div>
+            
+            <div class="dashboard-section">
+                <h2>Don hang gan day</h2>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Ma DH</th>
+                            <th>Khach hang</th>
+                            <th>Tong tien</th>
+                            <th>Trang thai</th>
+                            <th>Ngay dat</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="order : ${orders}" th:if="${orderStat.index < 5}">
+                            <td th:text="${order.id}">1</td>
+                            <td th:text="${order.customerName}">Name</td>
+                            <td th:text="${#numbers.formatDecimal(order.totalAmount, 0, 'COMMA', 0, 'POINT')} + ' d'">Price</td>
+                            <td><span class="status-badge" th:text="${order.status}">Status</span></td>
+                            <td th:text="${#temporals.format(order.orderDate, 'dd/MM/yyyy')}">Date</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <a th:href="@{/admin/orders}" class="btn btn-primary">Xem tat ca don hang</a>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

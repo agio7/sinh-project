@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head></head>
+<body>
+    <aside th:fragment="admin-sidebar" class="admin-sidebar">
+        <ul>
+            <li><a th:href="@{/admin}">Dashboard</a></li>
+            <li><a th:href="@{/admin/products}">Quan ly san pham</a></li>
+            <li><a th:href="@{/admin/orders}">Quan ly don hang</a></li>
+            <li><a th:href="@{/admin/categories}">Quan ly danh muc</a></li>
+        </ul>
+    </aside>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+</head>
+<body>
+    <header th:fragment="header">
+        <nav class="navbar">
+            <div class="container">
+                <a th:href="@{/}" class="logo">
+                    <h1>Sinh E-Commerce</h1>
+                </a>
+                <ul class="nav-menu">
+                    <li><a th:href="@{/}">Trang Chủ</a></li>
+                    <li><a th:href="@{/cart}">
+                        Giỏ Hàng 
+                        <span class="cart-badge" th:if="${cartItemCount > 0}" 
+                              th:text="${cartItemCount}">0</span>
+                    </a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+</body>
+</html>
